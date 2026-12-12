@@ -1,0 +1,51 @@
+# NAME: US_Home
+# DESC: US Residential IP rules (US banks, AT&T/RedPocket Wi-Fi Calling, payment risk-control, Telegram Web)
+# SYNCED: From OpenWrt HomeProxy (rule_homeus_domain + rule_antigravity_telegram)
+
+# > US Banks & Credit Cards
+DOMAIN-SUFFIX,americanexpress.com
+DOMAIN-SUFFIX,bankofamerica.com
+DOMAIN-SUFFIX,barclays.com
+DOMAIN-SUFFIX,barclaysus.com
+DOMAIN-SUFFIX,capitalone.com
+DOMAIN-SUFFIX,chase.com
+DOMAIN-SUFFIX,citi.com
+DOMAIN-SUFFIX,discover.com
+DOMAIN-SUFFIX,online.barclaycardus.com
+DOMAIN-SUFFIX,usbank.com
+DOMAIN-SUFFIX,wellsfargo.com
+
+# > AT&T / RedPocket GSMA Wi-Fi Calling & RCS
+DOMAIN-SUFFIX,attdashboard.wireless.att.com
+DOMAIN-SUFFIX,epdg.epc.att-idns.net
+DOMAIN-SUFFIX,epdg.epc.att.net
+DOMAIN-SUFFIX,epdg.epc.mnc280.mcc310.pub.3gppnetwork.org
+DOMAIN-SUFFIX,epdg.epc.mnc410.mcc310.pub.3gppnetwork.org
+DOMAIN-SUFFIX,rcs.telephony.goog
+DOMAIN-SUFFIX,sentitlement2.mobile.att.net
+DOMAIN-SUFFIX,vvm.mobile.att.net
+IP-CIDR,107.122.31.0/24,no-resolve
+
+# > Equinox & IP Check
+DOMAIN-SUFFIX,cdn-equinox.com
+DOMAIN-SUFFIX,equinox-hotels.com
+DOMAIN-SUFFIX,equinox-spa.com
+DOMAIN-SUFFIX,equinox.com
+DOMAIN-SUFFIX,equinoxplus.com
+DOMAIN-SUFFIX,ipify.org
+
+# > Payment & Anti-Bot / Risk Control
+DOMAIN-SUFFIX,adyen.com
+DOMAIN-SUFFIX,braintree-api.com
+DOMAIN-SUFFIX,braintreegateway.com
+DOMAIN-SUFFIX,cardinalcommerce.com
+DOMAIN-SUFFIX,cybersource.com
+DOMAIN-SUFFIX,hcaptcha.com
+DOMAIN-SUFFIX,perimeterx.net
+DOMAIN-SUFFIX,px-cdn.net
+DOMAIN-SUFFIX,recaptcha.net
+DOMAIN-SUFFIX,stripe.com
+DOMAIN-SUFFIX,stripe.network
+
+# > Telegram Web (Residential IP)
+DOMAIN,my.telegram.org

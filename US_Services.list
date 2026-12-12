@@ -1,0 +1,36 @@
+# NAME: US_Services
+# DESC: US services (BuyingGroups, US credit/tax/brokers/payments, Apple US geo, personal Cloudflare Tunnel domains)
+# SYNCED: From OpenWrt HomeProxy (rule_usservice_domain)
+
+# > Buying Groups
+DOMAIN-SUFFIX,bfmr.com
+DOMAIN-SUFFIX,buyinggroup.com
+
+# > US Telecom / Credit / Tax / Gov
+DOMAIN-SUFFIX,creditkarma.ca
+DOMAIN-SUFFIX,creditkarma.com
+DOMAIN-SUFFIX,equifax.com
+DOMAIN-SUFFIX,experian.com
+DOMAIN-SUFFIX,intuit.com
+DOMAIN-SUFFIX,irs.gov
+DOMAIN-SUFFIX,mint.com
+DOMAIN-SUFFIX,redpocket.com
+DOMAIN-SUFFIX,ssa.gov
+DOMAIN-SUFFIX,transunion.com
+
+# > US Brokers / Payments / Crypto
+DOMAIN-SUFFIX,coinbase.com
+DOMAIN-SUFFIX,fidelity.com
+DOMAIN-SUFFIX,paypal.com
+DOMAIN-SUFFIX,robinhood.com
+DOMAIN-SUFFIX,schwab.com
+DOMAIN-SUFFIX,vanguard.com
+DOMAIN-SUFFIX,venmo.com
+
+# > Apple US Location / Geo Services
+DOMAIN-SUFFIX,gsp64-ssl.ls-apple.com.akadns.net
+DOMAIN-SUFFIX,gsp64-ssl.ls.apple.com
+
+# > Personal Services (Cloudflare Tunnel / Access; direct infra hosts are matched earlier in Shadowrocket.conf)
+DOMAIN-SUFFIX,shinelin.cloudflareaccess.com
+DOMAIN-SUFFIX,shinelin.net
