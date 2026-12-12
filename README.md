@@ -30,43 +30,48 @@
 | 2 | 🏠 自有基础设施直连（Paseo / VPS / FRP）& Amazon 直连 | DIRECT |
 | 3 | 📧 邮件服务（IMAP / POP3 / SMTP） | PROXY，可切换 DIRECT 或地区节点 |
 | 4 | 🏡 美国家宽（美卡银行 / Wi-Fi Calling / 支付风控 / Telegram Web） | 家宽节点，可切美国节点 |
-| 5 | 🤖 AI 服务（ChatGPT、Claude、Antigravity、Grok、Cursor、苹果智能等） | 美国节点 |
-| 6 | 🔍 谷歌服务（含 Gemini） | 日本节点，可手动切香港/美国节点 |
-| 7 | 🇺🇸 美国服务（BFMR / BuyingGroup / 美区信用税务券商 / 自有代理域名） | 美国节点 |
-| 8 | 📹 油管视频（含 YouTube 翻译 API） | 节点选择 |
-| 9 | 🔒 哔哩哔哩 | DIRECT |
-| 10 | 🏠 私有网络 / 局域网 | DIRECT |
-| 11 | 📲 电报消息 | 节点选择 |
-| 12 | 🐱 代码托管（GitHub、GitLab、Atlassian） | 节点选择 |
-| 13 | Ⓜ️ 微软服务 | 节点选择 |
-| 14 | 🏦 汇丰香港（含 Reward+） | DIRECT |
-| 15 | 🏦 其他香港银行 | DIRECT |
-| 16 | 📈 券商服务（富途 / moomoo / 长桥 / 老虎 / 雪盈 / 盈透） | 香港节点 |
-| 17 | 🍎 苹果推送 | 节点选择 |
-| 18 | 🍏 苹果服务 | DIRECT |
-| 19 | 🔒 国内服务 | DIRECT |
-| 20 | 🌍 非中国（境外流量） | PROXY |
-| 21 | GEOIP CN | DIRECT |
-| 22 | 🐟 漏网之鱼（兜底） | PROXY |
+| 5 | Antigravity、Gemini、AI Studio 与 Google 登录 | 美国节点 |
+| 6 | 🤖 AI 服务（ChatGPT、Claude、Grok、Cursor、苹果智能等） | 美国节点 |
+| 7 | Google Drive、Photos 和 Chrome 下载域名 | 香港200M |
+| 8 | 📹 油管视频（含 YouTube 翻译 API） | 香港200M |
+| 9 | 🔍 谷歌服务 | 香港200M，可手动切美国或日本节点 |
+| 10 | 🇺🇸 美国服务（BFMR / BuyingGroup / 美区信用税务券商 / 自有代理域名） | 美国节点 |
+| 11 | 🔒 哔哩哔哩 | DIRECT |
+| 12 | 🏠 私有网络 / 局域网 | DIRECT |
+| 13 | 📲 电报消息 | 节点选择 |
+| 14 | 🐱 代码托管（GitHub、GitLab、Atlassian） | 节点选择 |
+| 15 | Ⓜ️ 微软服务 | 节点选择 |
+| 16 | 🏦 汇丰香港（含 Reward+） | DIRECT |
+| 17 | 🏦 其他香港银行 | DIRECT |
+| 18 | 📈 券商服务（富途 / moomoo / 长桥 / 老虎 / 雪盈 / 盈透） | 香港节点 |
+| 19 | 🍎 苹果推送 | 节点选择 |
+| 20 | 🍏 苹果服务 | DIRECT |
+| 21 | 🔒 国内服务 | DIRECT |
+| 22 | 🌍 非中国（境外流量） | 香港200M |
+| 23 | GEOIP CN | DIRECT |
+| 24 | 🐟 漏网之鱼（兜底） | 香港200M |
+
+香港200M 策略需要订阅中有名称能匹配香港和 200M 的节点，例如 `香港200M · 广州中转`。
 
 
 ## 默认策略
 
 | 服务 | 默认策略 | 可选策略 |
 |------|----------|----------|
+| 🚀 节点选择 | 🇭🇰 香港200M | PROXY、DIRECT、各地区节点 |
 | 🧱 DNS 防泄露 | REJECT | 节点选择、DIRECT |
 | 🏡 美国家宽 | 🏡 家宽节点 | 🇺🇸 美国节点、节点选择、PROXY、DIRECT |
 | 🇺🇸 美国服务 | 🇺🇸 美国节点 | 🏡 家宽节点、节点选择、PROXY、DIRECT |
 | 📧 邮件服务 | PROXY | DIRECT、节点选择、日本节点、香港节点 |
-| 🔍 谷歌服务 | 🇯🇵 日本节点 | 🇭🇰 香港节点、🇺🇸 美国节点、节点选择、PROXY、DIRECT |
+| 🔍 谷歌服务 | 🇭🇰 香港200M | 🇺🇸 美国节点、🇯🇵 日本节点、🇭🇰 香港节点、节点选择、PROXY、DIRECT |
 | 🤖 AI 服务 | 🇺🇸 美国节点 | 节点选择、PROXY、DIRECT |
 | 🍎 苹果推送 | 🚀 节点选择 | PROXY、DIRECT |
 | 🍏 苹果服务 | DIRECT | 节点选择、PROXY |
 | 🏦 汇丰香港 | DIRECT | 🇭🇰 香港节点、节点选择、PROXY |
 | 🏦 香港银行 | DIRECT | 香港节点、节点选择、PROXY |
 | 📈 券商服务 | 🇭🇰 香港节点 | DIRECT、节点选择、PROXY |
-| 🌍 非中国 | PROXY | 节点选择、DIRECT、日本节点 |
-| 🐟 漏网之鱼 | PROXY | 节点选择、DIRECT、日本节点 |
+| 🌍 非中国 | 🇭🇰 香港200M | PROXY、节点选择、DIRECT、日本节点 |
+| 🐟 漏网之鱼 | 🇭🇰 香港200M | PROXY、节点选择、DIRECT、日本节点 |
 
 
 
