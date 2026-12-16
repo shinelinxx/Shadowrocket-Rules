@@ -16,8 +16,15 @@
 
 密钥由脚本写入本机持久化存储。接管的提问、上下文及启用的图片或文稿可能发给所选模型服务商并产生费用。未识别或关闭接管的请求可能继续发往千问。脚本地址固定到上游提交，更新需重新审核版本。
 
-## 版本与验证
+## 版本与 Shadowrocket 适配说明
 
-基于 baby 的 [Siri 大模型 1.6.2](https://github.com/githubdulong/Script/tree/e4f002ae48fc294ad190370ae8eb2d819dad1d7e/BabyBackup/siri-llm)（MIT，见 LICENSE）。直接引用该版本的四份脚本，保留网页设置，移除 Surge 专属面板与参数。详见[上游使用说明](https://github.com/githubdulong/Script/blob/e4f002ae48fc294ad190370ae8eb2d819dad1d7e/BabyBackup/siri-llm/docs/USAGE.md)和[依赖声明](https://github.com/githubdulong/Script/blob/e4f002ae48fc294ad190370ae8eb2d819dad1d7e/BabyBackup/siri-llm/NOTICE)。
+基于 baby 的 [Siri 大模型 1.6.2](https://github.com/githubdulong/Script/tree/e4f002ae48fc294ad190370ae8eb2d819dad1d7e/BabyBackup/siri-llm)（MIT，见 [LICENSE](./LICENSE) 与 [NOTICE](./NOTICE)），针对 Shadowrocket 的脚本引擎特性做了以下实机兼容适配：
 
-已用 Node.js 模拟 Shadowrocket 接口和模型响应，检查面板跳转、保存、未授权请求拒绝、问答、带上下文追问、账号信息和图片缺失响应。尚未验证 iOS 真机、真实模型、绘图、视觉和写作。
+1. **统一使用 `engine=jsc`**：避免默认 WebView 引擎在面板重定向时导致 Safari 页面崩溃。
+2. **面板接口适配（`SiriLLM.web.js`）**：Shadowrocket 在 `http-request` + `requires-body=1` 处理带请求体的 `POST` 时会将响应体回显为请求体；已改为保留 `POST` + 同源校验 + `X-Siri-Token`，使用空 Body 并在分片 UTF-8 Base64 请求头（`X-Siri-Payload-*`）中传递参数。
+3. **Siri 问答双阶段桥接（`SiriLLM.request.js` + `SiriLLM.response.js`）**：在 `http-request` 阶段完成大模型调用并将 SSE 回复暂存至本机持久化存储，清空原始请求体与认证头后转发至空路径 `/siri-llm-sr-bridge`，再在 `http-response` 阶段注入完整 SSE 回复并立即清理暂存，彻底绕过 Shadowrocket 的 `POST` 响应体回显问题。
+4. 移除 Surge 专属 Panel 与模块参数，所有配置均在手机本地设置面板内完成，仓库不包含任何 API Key。详见[上游使用说明](https://github.com/githubdulong/Script/blob/e4f002ae48fc294ad190370ae8eb2d819dad1d7e/BabyBackup/siri-llm/docs/USAGE.md)。
+
+### 验证状态
+- ✅ iPhone 真机 + Shadowrocket：模块订阅更新、HTTPS 解密、设置面板打开/保存/刷新持久化、Siri 实际调用自定义大模型问答已实测通过。
+- ⏳ 绘图、视觉智能、写作工具尚未真机逐项实测。
