@@ -1,0 +1,15 @@
+#!name=Siri 大模型 · Shadowrocket
+#!desc=适用于使用千问扩展的 Siri。开启 HTTPS 解密后，从 iOS 设置 → 千问 → 反馈与申诉进入本机设置面板。请在面板内配置模型和密钥。
+#!author=baby / shinelinxx
+#!category=AI
+# Adapted from githubdulong/Script, BabyBackup/siri-llm v1.6.2 (MIT). See LICENSE.
+# Upstream scripts pinned by commit. No API keys in this file.
+
+[Script]
+SiriLLM.request = type=http-request,pattern=^https:\/\/prod-yabuli\.qianwen\.com\/v1\/sessions\/(?:[\w-]+\/)?responses(?:\?.*)?$,requires-body=1,max-size=4194304,timeout=120,engine=webview,script-path=https://raw.githubusercontent.com/githubdulong/Script/e4f002ae48fc294ad190370ae8eb2d819dad1d7e/BabyBackup/siri-llm/dist/SiriLLM.request.js
+SiriLLM.account = type=http-request,pattern=^https:\/\/oauth2-open\.qianwen\.com\/gateway\/oauth2\/me(?:\?.*)?$,timeout=30,engine=webview,script-path=https://raw.githubusercontent.com/githubdulong/Script/e4f002ae48fc294ad190370ae8eb2d819dad1d7e/BabyBackup/siri-llm/dist/SiriLLM.account.js
+SiriLLM.image = type=http-request,pattern=^https:\/\/yabuli-sh-prod\.oss-cn-shanghai\.aliyuncs\.com\/yabuli\/image-generation\/prod\/final\/siri-llm\/[0-9a-f]+\.(?:png|jpg|webp)(?:\?.*)?$,binary-body-mode=1,timeout=30,engine=webview,script-path=https://raw.githubusercontent.com/githubdulong/Script/e4f002ae48fc294ad190370ae8eb2d819dad1d7e/BabyBackup/siri-llm/dist/SiriLLM.image.js
+SiriLLM.web = type=http-request,pattern=^https:\/\/oauth2-open\.qianwen\.com(?:\/gateway\/oauth\/banned(?:\?.*)?|\/siri-llm\/.*)$,requires-body=1,max-size=262144,timeout=70,engine=webview,script-path=https://raw.githubusercontent.com/githubdulong/Script/e4f002ae48fc294ad190370ae8eb2d819dad1d7e/BabyBackup/siri-llm/dist/SiriLLM.web.js
+
+[MITM]
+hostname = %APPEND% prod-yabuli.qianwen.com, oauth2-open.qianwen.com, yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com
