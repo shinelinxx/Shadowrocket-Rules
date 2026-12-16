@@ -9,7 +9,7 @@
 SiriLLM.request = type=http-request,pattern=^https:\/\/prod-yabuli\.qianwen\.com\/v1\/sessions\/(?:[\w-]+\/)?responses(?:\?.*)?$,requires-body=1,max-size=4194304,timeout=120,engine=jsc,script-path=https://raw.githubusercontent.com/githubdulong/Script/e4f002ae48fc294ad190370ae8eb2d819dad1d7e/BabyBackup/siri-llm/dist/SiriLLM.request.js
 SiriLLM.account = type=http-request,pattern=^https:\/\/oauth2-open\.qianwen\.com\/gateway\/oauth2\/me(?:\?.*)?$,timeout=30,engine=jsc,script-path=https://raw.githubusercontent.com/githubdulong/Script/e4f002ae48fc294ad190370ae8eb2d819dad1d7e/BabyBackup/siri-llm/dist/SiriLLM.account.js
 SiriLLM.image = type=http-request,pattern=^https:\/\/yabuli-sh-prod\.oss-cn-shanghai\.aliyuncs\.com\/yabuli\/image-generation\/prod\/final\/siri-llm\/[0-9a-f]+\.(?:png|jpg|webp)(?:\?.*)?$,binary-body-mode=1,timeout=30,engine=jsc,script-path=https://raw.githubusercontent.com/githubdulong/Script/e4f002ae48fc294ad190370ae8eb2d819dad1d7e/BabyBackup/siri-llm/dist/SiriLLM.image.js
-SiriLLM.web = type=http-request,pattern=^https:\/\/oauth2-open\.qianwen\.com(?:\/gateway\/oauth\/banned(?:\?.*)?|\/siri-llm\/.*)$,requires-body=1,max-size=262144,timeout=70,engine=jsc,script-path=https://raw.githubusercontent.com/shinelinxx/Shadowrocket-Rules/282c3b354c41243b7c0ec90b0ebf8d2d274fab13/Siri-LLM/SiriLLM.web.js
+SiriLLM.web = type=http-request,pattern=^https:\/\/oauth2-open\.qianwen\.com(?:\/gateway\/oauth\/banned(?:\?.*)?|\/siri-llm\/.*)$,requires-body=1,max-size=262144,timeout=70,engine=jsc,script-path=https://raw.githubusercontent.com/shinelinxx/Shadowrocket-Rules/9f4776f32595fe3e022e79630492a654d56e98e0/Siri-LLM/SiriLLM.web.js
 
 [MITM]
 hostname = %APPEND% prod-yabuli.qianwen.com, oauth2-open.qianwen.com, yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com
