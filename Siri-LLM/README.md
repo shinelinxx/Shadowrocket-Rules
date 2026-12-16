@@ -14,20 +14,17 @@
 
 模块只追加 prod-yabuli.qianwen.com、oauth2-open.qianwen.com 和 yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com 三个解密主机。原配置和其他模块的解密域名仍然生效。HTTPS 解密会让本机代理读取对应流量，请关闭请求内容抓包，勿分享根证书私钥、面板跳转链接或含密钥的日志。
 
-密钥由脚本写入本机持久化存储。接管的提问、上下文及启用的图片或文稿可能发给所选模型服务商并产生费用。未识别或关闭接管的请求可能继续发往千问。小火箭的 request 和 response 脚本固定使用本仓库 b40a582 的配套版本，其他脚本从 main 分支的 Siri-LLM 目录加载。
+密钥由脚本写入本机持久化存储。接管的提问、上下文及启用的图片或文稿可能发给所选模型服务商并产生费用。未识别或关闭接管的请求可能继续发往千问。脚本地址固定到上游提交，更新需重新审核版本。
 
-## 版本与客户端
+## 版本与 Shadowrocket 适配说明
 
-基于 baby 的 [Siri 大模型 1.6.2](https://github.com/githubdulong/Script/tree/2d06dee5c78f49ef870e6815dc32aab07ed6d19c/BabyBackup/siri-llm)，保留 [MIT 许可](./LICENSE) 和 [第三方声明](./NOTICE)。本分支移除了旧仓库的迁移弹窗。
+基于 baby 的 [Siri 大模型 1.6.2](https://github.com/githubdulong/Script/tree/e4f002ae48fc294ad190370ae8eb2d819dad1d7e/BabyBackup/siri-llm)（MIT，见 [LICENSE](./LICENSE) 与 [NOTICE](./NOTICE)），针对 Shadowrocket 的脚本引擎特性做了以下实机兼容适配：
 
-- Shadowrocket 使用 [Siri.LLM.sgmodule](./Siri.LLM.sgmodule)。脚本采用 JSC。网页面板通过空请求体的 POST 和分片请求头传递设置，校验同源标记和令牌。Siri 回复由请求脚本暂存，响应脚本读取后清理，以避开 POST 回显。
-- Surge 使用 [Siri.LLM.Surge.sgmodule](./Siri.LLM.Surge.sgmodule)，提供模块参数、网页设置和原生状态面板。
-- 其他客户端可选 [Loon](./Siri.LLM.lpx)、[Quantumult X](./Siri.LLM.quanx.conf) 或 [Stash](./Siri.LLM.stoverride)。
+1. **统一使用 `engine=jsc`**：避免默认 WebView 引擎在面板重定向时导致 Safari 页面崩溃。
+2. **面板接口适配（`SiriLLM.web.js`）**：Shadowrocket 在 `http-request` + `requires-body=1` 处理带请求体的 `POST` 时会将响应体回显为请求体；已改为保留 `POST` + 同源校验 + `X-Siri-Token`，使用空 Body 并在分片 UTF-8 Base64 请求头（`X-Siri-Payload-*`）中传递参数。
+3. **Siri 问答双阶段桥接（`SiriLLM.request.js` + `SiriLLM.response.js`）**：在 `http-request` 阶段完成大模型调用并将 SSE 回复暂存至本机持久化存储，清空原始请求体与认证头后转发至空路径 `/siri-llm-sr-bridge`，再在 `http-response` 阶段注入完整 SSE 回复并立即清理暂存，彻底绕过 Shadowrocket 的 `POST` 响应体回显问题。
+4. 移除 Surge 专属 Panel 与模块参数，所有配置均在手机本地设置面板内完成，仓库不包含任何 API Key。详见[上游使用说明](https://github.com/githubdulong/Script/blob/e4f002ae48fc294ad190370ae8eb2d819dad1d7e/BabyBackup/siri-llm/docs/USAGE.md)。
 
-每台设备只启用一份匹配当前客户端的模块。发布时请将配置和脚本一同更新到 main。
-
-## 构建与验证
-
-在 Siri-LLM 目录中使用 Node.js 20.3 以上版本，依次运行 `npm ci`、`npm run build`、`npm test`。构建会在模块同目录生成 request、account、image、panel、web 和各端配置。Shadowrocket 专用的 `SiriLLM.response.js` 是独立维护的回复桥接脚本。
-
-自动测试使用本地模拟环境。真实样本对比需要另行提供测试文件，详见 [sample.compat.test.mjs](./test/sample.compat.test.mjs)。[e2e.mjs](./e2e.mjs) 会调用真实服务商，可能产生费用。升级后请在目标设备复测面板保存、Siri 问答和追问。
+### 验证状态
+- ✅ iPhone 真机 + Shadowrocket：模块订阅更新、HTTPS 解密、设置面板打开/保存/刷新持久化、Siri 实际调用自定义大模型问答已实测通过。
+- ⏳ 绘图、视觉智能、写作工具尚未真机逐项实测。
