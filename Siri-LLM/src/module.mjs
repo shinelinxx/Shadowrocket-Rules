@@ -225,16 +225,19 @@ export function renderShadowrocket({ version, scriptBase }) {
 		"",
 		"[Script]",
 	];
+	// 小火箭问答脚本成对锁定到真机验证过的提交，其他客户端继续使用当前构建。
+	const bridgeAt = scriptUrl(scriptBase?.replace("/refs/heads/main/", "/b40a582cb27e0ae591751b58f0f16d760660885c/"));
 	const response = {
 		name: "response", timeout: 30, body: 262144,
-		pattern: "^https://prod-yabuli[.]qianwen[.]com/siri-llm-sr-bridge[?]id=[a-z0-9]+$|" + PATTERNS.request,
+		pattern: String.raw`^https:\/\/prod-yabuli\.qianwen\.com\/(?:siri-llm-sr-bridge(?:\?.*)?|v1\/sessions\/(?:[\w-]+\/)?responses(?:\?.*)?)$`,
 	};
-	for (const hook of [...HOOKS, response]) {
+	for (const hook of [HOOKS[0], response, ...HOOKS.slice(1)]) {
+		const url = hook === response || hook.name === "request" ? bridgeAt : at;
 		const type = hook === response ? "http-response" : "http-request";
 		const options = ["type=" + type, "pattern=" + hook.pattern];
 		if (hook.body && hook.name !== "web") options.push("requires-body=1", "max-size=" + hook.body);
 		if (hook.binary) options.push("binary-body-mode=1");
-		options.push("timeout=" + hook.timeout, "engine=jsc", "script-path=" + at(hook.name));
+		options.push("timeout=" + hook.timeout, "engine=jsc", "script-path=" + url(hook.name));
 		lines.push("SiriLLM." + hook.name + " = " + options.join(","));
 	}
 	return [...lines, "", "[MITM]", "hostname = %APPEND% " + HOSTS.join(", "), ""].join("\n");
