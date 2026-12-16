@@ -39,7 +39,8 @@
 | 11 | 🔒 哔哩哔哩 | DIRECT |
 | 12 | 🏠 私有网络 / 局域网 | DIRECT |
 | 13 | 📲 电报消息 | 节点选择 |
-| 14 | 🐱 代码托管（GitHub、GitLab、Atlassian） | 节点选择 |
+| 14 | 🐙 GitHub 主站、API、静态资源、Raw、Pages 和 GitHub App | 普通香港02，可手动切换香港200M |
+| 14a | 🐱 其他代码托管（含 GitLab、Atlassian） | 节点选择 |
 | 15 | Ⓜ️ 微软服务 | 节点选择 |
 | 16 | 🏦 汇丰香港（含 Reward+） | DIRECT |
 | 17 | 🏦 其他香港银行 | DIRECT |
@@ -50,6 +51,8 @@
 | 22 | 🌍 非中国（境外流量） | 香港200M |
 | 23 | GEOIP CN | DIRECT |
 | 24 | 🐟 漏网之鱼（兜底） | 香港200M |
+
+GitHub 专用策略匹配普通节点 `🇭🇰 香港02`，只接受标准名称或附带 1 倍标记的名称。若节点名称不匹配或线路不可用，可在「🐙 GitHub」手动选择「🇭🇰 香港200M」。`githubcopilot.com` 继续由 AI 规则处理。
 
 Paseo Relay 单独将 `relay.paseo.sh` 分到普通香港02，订阅中需有名称如 `🇭🇰 香港02` 的节点。`paseo.shinelin.net` 走直连。
 
